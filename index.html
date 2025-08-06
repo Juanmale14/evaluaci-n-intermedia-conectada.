@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback de Formación</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+            box-sizing: border-box;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        form div {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        .rating-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .rating-label {
+            font-size: 14px;
+            color: #777;
+        }
+        input[type="submit"] {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 18px;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+        #responseMessage {
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+<style type="text/css">
+.grande { font-size: 60px; }
+</style>
+<script>
+// Escribir aqui el código Javascript
+</script>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Feedback de Formación</h2>
+    
+    <form id="feedbackForm">
+        <div>
+            <label for="ayudaFormacion">¿Te está ayudando esta formación?</label>
+            <div class="rating-container">
+                <span class="rating-label">0 (Nada)</span>
+                <select id="ayudaFormacion" name="ayudaFormacion" required="">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
+                <span class="rating-label">5 (Mucho)</span>
+            </div>
+        </div>
+
+        <div>
+            <label for="propuestaSesion">¿Tienes alguna propuesta para la próxima sesión?</label>
+            <textarea id="propuestaSesion" name="propuestaSesion" rows="4"></textarea>
+        </div>
+
+        <div>
+            <input type="submit" value="Enviar Feedback">
+        </div>
+    </form>
+    
+    <div id="responseMessage"></div>
+</div>
+
+<script>
+    const form = document.getElementById('feedbackForm');
+    const responseMessage = document.getElementById('responseMessage');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault(); // Evita que la página se recargue
+
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbxLhEM7FUj75JHrnRjpVxX3_YRHV9i2ikPtheQht3Coc6NK9PNZqwoDVn_ON8m4a_wM/exec'; // <--- ¡IMPORTANTE!
+
+        // Muestra un mensaje de carga
+        responseMessage.textContent = 'Enviando datos...';
+        responseMessage.style.color = '#007bff';
+
+        fetch(scriptURL, {
+            method: 'POST',
+            body: new FormData(form)
+        })
+        .then(response => response.text())
+        .then(data => {
+            console.log('Respuesta del servidor:', data);
+            responseMessage.textContent = '¡Feedback enviado con éxito! ¡Gracias!';
+            responseMessage.style.color = 'green';
+            form.reset(); // Limpia el formulario
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            responseMessage.textContent = 'Hubo un error al enviar el feedback. Inténtalo de nuevo.';
+            responseMessage.style.color = 'red';
+        });
+    });
+</script>
+
+
+
+</body></html>
